@@ -77,7 +77,7 @@ const COURSE = {
       ],
     },
     {
-      no: 4, weeks: [4], theory: 1, practice: 4, comp: [2, 3],
+      no: 4, ready: true, weeks: [4], theory: 1, practice: 4, comp: [2, 3],
       title: 'สแตกและคิว', en: 'Stacks & Queues',
       topics: [
         'ADT ของสแตก (LIFO) และการสร้างด้วยอาร์เรย์/ลิงค์ลิสต์',
