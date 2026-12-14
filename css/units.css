@@ -362,3 +362,31 @@
 .swap-card.is-hint { animation: hintblink .8s ease-in-out 3; }
 @keyframes hintblink { 50% { box-shadow: 0 0 0 5px var(--hl); } }
 @media (max-width: 760px) { .stable { grid-template-columns: minmax(0, 1fr); } }
+
+/* =========================================================
+   หน่วยที่ 8 การค้นหา
+   ========================================================= */
+.bin8 { flex-wrap: nowrap; gap: 4px; }
+.bin8 .cell { --cw: 38px; --cf: .85rem; }
+.bin-log { font-size: .85rem; }
+.guess-in { width: 6em; font: 700 1rem var(--f-mono); padding: 6px 8px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.gstrip { display: grid; grid-template-columns: repeat(50, minmax(0, 1fr)); gap: 2px; margin: 12px 0; }
+.gstrip i { height: 16px; border-radius: 2px; background: var(--accent-soft); border: 1px solid var(--accent); transition: background .3s, opacity .3s; }
+.gstrip i.out { opacity: .18; background: var(--dim-fill); border-color: var(--dim-fill); }
+.gstrip i.g { background: var(--cmp); border-color: var(--cmp); opacity: 1; }
+.gstrip i.s { background: var(--ok); border-color: var(--ok); opacity: 1; }
+.htab { display: grid; gap: 4px; }
+.hrow { display: grid; grid-template-columns: 3em minmax(0, 1fr); align-items: center; gap: 8px; padding: 4px 8px; border-radius: 9px; border: 1.5px solid transparent; transition: background .25s, border-color .25s; }
+.hrow.on { background: var(--hl-soft); border-color: var(--hl); }
+.hrow.is-miss { background: var(--cmp-soft); border-color: var(--cmp); }
+.hidx { font: 700 .82rem var(--f-mono); color: var(--ink-3); }
+.hitems { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 32px; }
+.hnode { display: inline-grid; place-items: center; min-width: 40px; height: 32px; padding: 0 8px; border-radius: 8px; border: 1.5px solid var(--accent); background: var(--surface); font: 700 .92rem var(--f-mono); animation: pop .25s ease both; }
+.hnode.is-cur { background: var(--hl); border-color: var(--hl); color: var(--on-hl); }
+.hnode.is-ok { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+.hnode.is-bad { background: var(--cmp-soft); border-color: var(--cmp); }
+.hnode.is-new { box-shadow: 0 0 0 3px var(--hl); }
+.harr { color: var(--ink-3); font-size: .85rem; }
+.hnull { font-size: .78rem; color: var(--ink-3); border: 1.5px dashed var(--line); border-radius: 8px; padding: 5px 10px; }
+.hhome { font: 600 .68rem var(--f-mono); color: var(--cmp); }
+@media (max-width: 640px) { .gstrip { grid-template-columns: repeat(25, minmax(0, 1fr)); } }

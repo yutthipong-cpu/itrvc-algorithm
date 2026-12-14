@@ -123,7 +123,7 @@ const COURSE = {
       ],
     },
     {
-      no: 8, weeks: [8], theory: 1, practice: 4, comp: [2, 3],
+      no: 8, ready: true, weeks: [8], theory: 1, practice: 4, comp: [2, 3],
       title: 'อัลกอริทึมการค้นหาข้อมูล', en: 'Searching Algorithms',
       topics: [
         'การค้นหาแบบลำดับ (Sequential Search)',
