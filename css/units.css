@@ -275,3 +275,26 @@
   .ch { min-width: 26px; height: 32px; font-size: .9rem; }
 }
 .sk { max-width: 280px; width: 100%; }
+
+/* =========================================================
+   หน่วยที่ 5 ทรี
+   ========================================================= */
+.gv-click .gv-n { cursor: pointer; }
+.gv-click .gv-n:hover circle { stroke-width: 3.5; }
+.tinfo { padding: 14px 16px; border-radius: 12px; background: var(--surface-2); min-height: 120px; }
+.tinfo-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.tinfo-h b { font: 700 1.2rem var(--f-display); }
+.tinfo dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 14px; margin: 0; font-size: .88rem; }
+.tinfo dt { color: var(--ink-3); }
+.tinfo dd { margin: 0; font: 600 .88rem var(--f-mono); }
+.mission { display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; border: 1.5px dashed var(--accent); }
+.mission-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mission p { margin: 0; }
+.arr-tree { display: flex; flex-wrap: wrap; gap: 4px; }
+.arr-tree .cellbox { cursor: pointer; }
+.arr-tree .cell { --cw: 40px; }
+.game-tree { display: grid; justify-items: center; }
+.game-tree .gv { max-width: 520px; width: 100%; }
+#demo-bst .gv { display: block; max-width: 620px; margin-inline: auto; }
+#demo-bst .vars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#demo-bst .vars > :last-child { grid-column: 1 / -1; }

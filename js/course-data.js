@@ -89,7 +89,7 @@ const COURSE = {
       ],
     },
     {
-      no: 5, weeks: [5], theory: 1, practice: 4, comp: [1, 2],
+      no: 5, ready: true, weeks: [5], theory: 1, practice: 4, comp: [1, 2],
       title: 'ทรี', en: 'Trees',
       topics: [
         'ศัพท์พื้นฐาน: root, leaf, level, height, degree',
