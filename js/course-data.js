@@ -134,7 +134,7 @@ const COURSE = {
       ],
     },
     {
-      no: 9, weeks: [9], theory: 1, practice: 4, comp: [3],
+      no: 9, ready: true, weeks: [9], theory: 1, practice: 4, comp: [3],
       title: 'ต้นไม้ตัดสินใจ', en: 'Decision Trees',
       topics: [
         'แนวคิดและองค์ประกอบของต้นไม้ตัดสินใจ',

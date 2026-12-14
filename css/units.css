@@ -390,3 +390,72 @@
 .hnull { font-size: .78rem; color: var(--ink-3); border: 1.5px dashed var(--line); border-radius: 8px; padding: 5px 10px; }
 .hhome { font: 600 .68rem var(--f-mono); color: var(--cmp); }
 @media (max-width: 640px) { .gstrip { grid-template-columns: repeat(25, minmax(0, 1fr)); } }
+
+/* =========================================================
+   หน่วยที่ 9 ต้นไม้ตัดสินใจ
+   ========================================================= */
+.tgl { border-style: dashed; }
+.tgl.on { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.tgl:not(.on) b { color: var(--cmp); }
+.dtab9 { border-collapse: collapse; font-size: .86rem; background: var(--surface); min-width: 100%; }
+.dtab9 th, .dtab9 td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; white-space: nowrap; transition: background .25s; }
+.dtab9 thead th { background: var(--surface-2); color: var(--ink-3); font-size: .78rem; }
+.dtab9 tbody th { text-align: left; font-weight: 600; background: var(--surface-2); }
+.dtab9 td { font: 700 .9rem var(--f-mono); }
+.dtab9 td.dc { color: var(--ink-3); }
+.dtab9 tr.act td { color: var(--accent); }
+.dtab9 .hit { background: var(--hl-soft); box-shadow: inset 0 0 0 1px var(--hl); }
+.dtab9 thead th.hit { background: var(--hl); color: var(--on-hl); }
+.dtree-box { padding: 4px 0; }
+.dtree { display: block; margin: 0 auto; max-width: 100%; height: auto; overflow: visible; }
+.dt-e { stroke: var(--line); stroke-width: 2; transition: stroke .25s; }
+.dt-e.on { stroke: var(--hl); stroke-width: 3.5; }
+.dt-e.dim, .dt-el.dim, .dt-n.dim { opacity: .3; }
+.dt-el rect { fill: var(--surface); stroke: var(--line); }
+.dt-el text { font: 600 11px var(--f-body, sans-serif); fill: var(--ink-2); text-anchor: middle; dominant-baseline: middle; }
+.dt-el.on rect { fill: var(--hl-soft); stroke: var(--hl); }
+.dt-n rect { fill: var(--surface); stroke: var(--accent); stroke-width: 2; transition: fill .25s, stroke .25s; }
+.dt-n text { font: 700 12.5px var(--f-body, sans-serif); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.dt-n.leaf rect { fill: var(--surface-2); stroke: var(--ink-3); }
+.dt-n.leaf.yes rect { fill: var(--ok-soft); stroke: var(--ok); }
+.dt-n.leaf.no rect { fill: var(--cmp-soft); stroke: var(--cmp); }
+.dt-n.on rect { stroke: var(--hl); stroke-width: 3; }
+.dt-n.cur rect { fill: var(--hl); stroke: var(--hl); }
+.dt-n.cur text { fill: var(--on-hl); }
+.dt-out { display: grid; gap: 4px; padding: 10px 14px; border-radius: 10px; background: var(--hl-soft); border: 1.5px solid var(--hl); }
+.dt-out b { font-size: 1.1rem; }
+.dt-out span { font-size: .85rem; color: var(--ink-2); }
+.ent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.ent-ctls { display: flex; flex-wrap: wrap; gap: 10px; }
+.ent-ctl { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ent-v { min-width: 2.2em; text-align: center; font: 700 1.1rem var(--f-mono); }
+.ent-v.y { color: var(--ok); }
+.ent-v.n { color: var(--cmp); }
+.ent-pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.ent-plot { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.ent-plot .ax { stroke: var(--ink-3); stroke-width: 1.5; }
+.ent-plot .cv { fill: none; stroke: var(--accent); stroke-width: 3; }
+.ent-plot .lb { font: 600 10px var(--f-mono); fill: var(--ink-3); text-anchor: middle; }
+.ent-plot .dot { fill: var(--hl); stroke: var(--surface); stroke-width: 2.5; transition: cx .3s, cy .3s; }
+.id3-tab { font-size: .8rem; }
+.id3-tab tr.out td { opacity: .25; }
+.id3-tab tr.y .res { color: var(--ok); font-weight: 700; }
+.id3-tab tr.n .res { color: var(--cmp); font-weight: 700; }
+.id3-tab th.hit { background: var(--hl); color: var(--on-hl); }
+.id3-tab td.hit { font-weight: 700; }
+.id3-tab td.hit.v0 { background: var(--accent-soft); }
+.id3-tab td.hit.v1 { background: var(--hl-soft); }
+.id3-tab td.hit.v2 { background: var(--ok-soft); }
+.id3-calc { display: grid; gap: 10px; }
+.id3-calc .formula .fl { font-size: .82rem; white-space: pre-wrap; }
+.gbars { display: grid; gap: 6px; }
+.gbar { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 3.5em; align-items: center; gap: 8px; font-size: .85rem; }
+.gbar i { display: block; height: 14px; border-radius: 4px; background: var(--accent-soft); border: 1px solid var(--accent); transition: width .4s; }
+.gbar.best i { background: var(--hl); border-color: var(--hl); }
+.gbar b { font-family: var(--f-mono); text-align: right; }
+.an-ask { font-size: 1.15rem; padding: 14px 16px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--line); }
+.an-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
+.an-form { display: grid; gap: 8px; width: 100%; max-width: 560px; }
+.an-form label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .9rem; }
+.an-form input, .an-form select { flex: 1; min-width: 10em; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+@media (max-width: 760px) { .ent { grid-template-columns: minmax(0, 1fr); } }
