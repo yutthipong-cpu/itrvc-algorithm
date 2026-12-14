@@ -515,7 +515,7 @@ print("MST:", tree, "รวม", total)
         el('thead', {}, el('tr', {}, el('th', {}, dir ? 'จาก\\ไป' : ''), ...pos.map((p) => el('th', { class: p.id === sel ? 'on' : '' }, p.id)))),
         el('tbody', {}, pos.map((p) => el('tr', {}, el('th', { class: p.id === sel ? 'on' : '' }, p.id), ...pos.map((q) => {
           const v = M[p.id][q.id];
-          const b = el('button', { type: 'button', class: 'mcell' + (v ? ' on' : '') + (p.id === sel ? ' row' : ''), disabled: p.id === q.id, 'aria-label': `แถว ${p.id} หลัก ${q.id}` }, p.id === q.id ? '–' : String(v));
+          const b = el('button', { type: 'button', class: 'mxcell' + (v ? ' on' : '') + (p.id === sel ? ' row' : ''), disabled: p.id === q.id, 'aria-label': `แถว ${p.id} หลัก ${q.id}` }, p.id === q.id ? '–' : String(v));
           b.addEventListener('click', () => {
             const nv = M[p.id][q.id] ? 0 : 1;
             M[p.id][q.id] = nv;

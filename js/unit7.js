@@ -682,7 +682,7 @@ for n in [500, 1000, 2000]:
     const host = $('#demo-srace'); if (!host) return;
     const selD = $('#srace-data', host), selN = $('#srace-n', host);
     const ALG = ['bubble', 'selection', 'insertion', 'merge', 'quick'];
-    const lanes = el('div', { class: 'race' });
+    const lanes = el('div', { class: 'srace' });
     stageOf(host).append(lanes);
     let V = makeData(selD.value, +selN.value);
     let L;
@@ -691,8 +691,8 @@ for n in [500, 1000, 2000]:
         const fr = GENS[k](V, false);
         const total = fr[fr.length - 1].cmp + fr[fr.length - 1].mv;
         const bars = barsView(V.map((v, id) => ({ id, v })), { max: VMAX, height: 110 });
-        const stat = el('div', { class: 'race-stat' });
-        const lane = el('div', { class: 'race-lane' }, el('div', { class: 'race-h' }, el('b', {}, NAMES[k]), stat), bars.el);
+        const stat = el('div', { class: 'srace-stat' });
+        const lane = el('div', { class: 'srace-lane' }, el('div', { class: 'srace-h' }, el('b', {}, NAMES[k]), stat), bars.el);
         return { k, fr, total, bars, stat, lane };
       });
       lanes.replaceChildren(...L.map((x) => x.lane));
