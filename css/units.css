@@ -328,3 +328,37 @@
 #game-path .game-tree .gv { max-width: 560px; }
 @media (max-width: 900px) { .rep-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rep-top > :first-child { grid-column: 1 / -1; justify-self: center; } }
 @media (max-width: 560px) { .rep-top { grid-template-columns: minmax(0, 1fr); } }
+
+/* =========================================================
+   หน่วยที่ 7 การจัดเรียง
+   ========================================================= */
+.lg-min { background: var(--c6); border-color: var(--c6) !important; }
+.lg-key { background: var(--cmp); border-color: var(--cmp) !important; }
+.lg-pivot { background: var(--c3); border-color: var(--c3) !important; }
+.lg-left { background: color-mix(in srgb, var(--c2) 30%, var(--surface)); border-color: var(--c2) !important; }
+.lg-right { background: color-mix(in srgb, var(--c4) 30%, var(--surface)); border-color: var(--c4) !important; }
+.stable { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.stable-col { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.stable-col p { margin: 0; }
+.scards { display: grid; gap: 5px; }
+.scard { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 9px; border: 2px solid; background: var(--surface); }
+.scard b { font-size: .95rem; }
+.scard span { font: 700 .95rem var(--f-mono); }
+.scard small { font-size: .72rem; color: var(--ink-3); }
+.scard.c0 { border-color: var(--c1); } .scard.c1 { border-color: var(--c2); } .scard.c2 { border-color: var(--c3); } .scard.c3 { border-color: var(--c4); } .scard.c4 { border-color: var(--c5); }
+.race { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.race-lane { display: grid; gap: 6px; padding: 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); transition: border-color .3s, background .3s; }
+.race-lane.is-fin { border-color: var(--ok); background: var(--ok-soft); }
+.race-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.race-stat { font: 600 .74rem var(--f-mono); color: var(--ink-3); }
+.race .bar-v { font-size: .6rem; bottom: -20px; }
+.swap-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px 0; }
+.swap-card { display: grid; justify-items: center; gap: 2px; width: 58px; padding: 12px 0 8px; border-radius: 12px; border: 2px solid var(--accent); background: var(--surface); cursor: pointer; font-family: var(--f-mono); transition: transform .2s, background .2s, border-color .2s; color: var(--ink); }
+.swap-card b { font-size: 1.25rem; }
+.swap-card small { font-size: .68rem; color: var(--ink-3); }
+.swap-card:hover { transform: translateY(-3px); }
+.swap-card.is-place { border-color: var(--ok); background: var(--ok-soft); }
+.swap-card.is-pick { background: var(--hl); border-color: var(--hl); transform: translateY(-8px); }
+.swap-card.is-hint { animation: hintblink .8s ease-in-out 3; }
+@keyframes hintblink { 50% { box-shadow: 0 0 0 5px var(--hl); } }
+@media (max-width: 760px) { .stable { grid-template-columns: minmax(0, 1fr); } }

@@ -111,7 +111,7 @@ const COURSE = {
       ],
     },
     {
-      no: 7, weeks: [7], theory: 1, practice: 4, comp: [2, 3],
+      no: 7, ready: true, weeks: [7], theory: 1, practice: 4, comp: [2, 3],
       title: 'อัลกอริทึมการจัดเรียงข้อมูล', en: 'Sorting Algorithms',
       topics: [
         'แนวคิดการจัดเรียง: stable, in-place',
