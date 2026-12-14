@@ -405,6 +405,51 @@ const DSA = (() => {
      ========================================================= */
 
   /* ใส่เนื้อหาของหน่วยลงใน <main id="unit-N"> แล้วคืนค่า element นั้น */
+  /* ---------- เฉลยใบงาน: ต้องเขียนคำตอบของตัวเองก่อนจึงเปิดได้ ----------
+     เนื้อหาเฉลยอยู่ใน DSA.answers['เลขใบงาน'] (js/answers.js) แล้วแนบท้ายใบงานที่เลขตรงกัน */
+  const ANS_KEY = 'itrvc-dsa-answers-v1';
+  const ANS_MIN = 40;
+  const answers = {};
+  function initAnswers(root = document) {
+    let store = {};
+    try { store = JSON.parse(localStorage.getItem(ANS_KEY)) || {}; } catch (e) { store = {}; }
+    const save = () => { try { localStorage.setItem(ANS_KEY, JSON.stringify(store)); } catch (e) { /* ไม่บันทึก */ } };
+    root.querySelectorAll('details.lab').forEach((lab) => {
+      const no = (lab.querySelector('.lab-no') || {}).textContent;
+      const body = lab.querySelector('.lab-body');
+      if (!no || !body || !answers[no] || body.querySelector('.ans')) return;
+      const st = store[no] || (store[no] = { text: '', open: false });
+      const content = el('div', { class: 'ans-body', html: answers[no], hidden: true });
+      const ta = el('textarea', { rows: 4, 'aria-label': `คำตอบของฉัน ใบงาน ${no}`,
+        placeholder: 'เขียนผลที่ได้จากการรัน โค้ดที่แก้ และคำตอบของแต่ละข้อด้วยคำพูดของตัวเอง' });
+      ta.value = st.text || '';
+      const count = el('span', { class: 'ans-count' });
+      const btn = el('button', { type: 'button', class: 'btn btn-sm btn-primary' });
+      const lock = el('span', { class: 'ans-lock' });
+      const len = () => ta.value.replace(/\s+/g, '').length;
+      function draw() {
+        const n = len(), ok = n >= ANS_MIN;
+        count.textContent = st.open ? `เขียนไว้ ${n} ตัวอักษร` : `${Math.min(n, ANS_MIN)}/${ANS_MIN} ตัวอักษร`;
+        count.classList.toggle('ok', ok);
+        btn.disabled = !ok && !st.open;
+        btn.textContent = st.open ? (content.hidden ? 'แสดงเฉลย' : 'ซ่อนเฉลย') : 'เปิดเฉลย';
+        lock.textContent = st.open ? 'เปิดเฉลยแล้ว: เทียบกับคำตอบของตัวเองทีละข้อ' : ok ? 'พร้อมแล้ว กดเปิดเฉลยได้' : 'ลองทำทุกข้อก่อน แล้วเขียนคำตอบของตัวเองให้ครบจึงจะเปิดเฉลยได้';
+      }
+      ta.addEventListener('input', () => { st.text = ta.value; save(); draw(); });
+      btn.addEventListener('click', () => {
+        if (!st.open) { if (len() < ANS_MIN) return; st.open = true; save(); content.hidden = false; initCopy(content); }
+        else content.hidden = !content.hidden;
+        draw();
+      });
+      if (st.open) { content.hidden = true; }
+      const box = el('section', { class: 'ans', 'aria-label': `เฉลยใบงาน ${no}` },
+        el('div', { class: 'ans-head' }, el('b', {}, `เฉลยใบงาน ${no}`), lock),
+        ta, el('div', { class: 'ans-bar' }, count, btn), content);
+      body.append(box);
+      draw();
+    });
+  }
+
   function mount(id, html) {
     const root = document.getElementById(id);
     if (!root) return null;
@@ -560,7 +605,7 @@ const DSA = (() => {
   }
 
   return {
-    el, svg, Stepper, quiz, initCopy, initRouter, initLessonNav, reduceMotion, rand, shuffle,
+    el, svg, Stepper, quiz, initCopy, initAnswers, answers, initRouter, initLessonNav, reduceMotion, rand, shuffle,
     progress, celebrate, registry, mount, formulaBox, codeView, varPanel, py, graphView, barsView,
   };
 })();
