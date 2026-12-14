@@ -298,3 +298,33 @@
 #demo-bst .gv { display: block; max-width: 620px; margin-inline: auto; }
 #demo-bst .vars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #demo-bst .vars > :last-child { grid-column: 1 / -1; }
+
+/* =========================================================
+   หน่วยที่ 6 กราฟ
+   ========================================================= */
+.rep { display: grid; gap: 14px; }
+.rep-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, .9fr); gap: 16px; align-items: start; }
+.rep-top > * { min-width: 0; }
+.rep-top .gv { max-width: 300px; }
+.mtx { border-collapse: separate; border-spacing: 3px; font-family: var(--f-mono); }
+.mtx th { font: 700 .8rem var(--f-mono); color: var(--ink-3); padding: 2px 6px; }
+.mtx th.on { color: var(--on-hl); background: var(--hl); border-radius: 6px; }
+.mcell { width: 36px; height: 34px; border-radius: 7px; border: 1.5px solid var(--line); background: var(--surface); font: 700 .95rem var(--f-mono); color: var(--ink-3); cursor: pointer; transition: all .2s; }
+.mcell:hover:not(:disabled) { border-color: var(--accent); }
+.mcell.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mcell.row:not(.on) { background: var(--hl-soft); }
+.mcell:disabled { cursor: not-allowed; opacity: .4; }
+.adjlist { display: grid; gap: 5px; }
+.adj-row { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px; flex-wrap: wrap; }
+.adj-row.on { background: var(--hl-soft); }
+.adj-row b { font: 700 .95rem var(--f-mono); width: 1.4em; }
+.adj-row .arr { color: var(--ink-3); }
+.adj-n { color: var(--ink); background: var(--surface); display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--accent); font: 700 .85rem var(--f-mono); animation: pop .25s ease both; }
+.gmap-legend { margin: 6px 0 -4px; }
+.dtab td, .dtab th { white-space: nowrap; }
+.dtab tr.is-hl td { background: var(--hl); color: var(--on-hl); }
+.dtab tr.is-upd td { background: var(--ok-soft); }
+.dtab tr.is-chk td { background: var(--cmp-soft); }
+#game-path .game-tree .gv { max-width: 560px; }
+@media (max-width: 900px) { .rep-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rep-top > :first-child { grid-column: 1 / -1; justify-self: center; } }
+@media (max-width: 560px) { .rep-top { grid-template-columns: minmax(0, 1fr); } }

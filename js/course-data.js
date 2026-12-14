@@ -100,7 +100,7 @@ const COURSE = {
       ],
     },
     {
-      no: 6, weeks: [6], theory: 1, practice: 4, comp: [1, 2],
+      no: 6, ready: true, weeks: [6], theory: 1, practice: 4, comp: [1, 2],
       title: 'กราฟ', en: 'Graphs',
       topics: [
         'ศัพท์พื้นฐานและชนิดของกราฟ (มีทิศทาง ไม่มีทิศทาง มีน้ำหนัก)',
