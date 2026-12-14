@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/units.css">
 </head>
 <body>
 
@@ -23,6 +24,7 @@
       <a href="#home">ภาพรวม</a>
       <a href="#unit-1">หน่วยที่ 1</a>
       <a href="#unit-2">หน่วยที่ 2</a>
+      <a href="#unit-3">หน่วยที่ 3</a>
     </nav>
   </div>
 </header>
@@ -85,7 +87,9 @@
       <p class="eyebrow">ส่วนที่ 2 · หน่วยการเรียนรู้</p>
       <h2>10 หน่วย ใน 10 สัปดาห์</h2>
       <p>สัปดาห์ละ 1 หน่วย เรียงจากพื้นฐานไปหาการประยุกต์: หลักการ → โครงสร้างเชิงเส้น → โครงสร้างไม่เชิงเส้น → การเรียงและค้นหา → ต้นไม้ตัดสินใจ → โครงงานบูรณาการ</p>
+      <p class="small">ความคืบหน้าด้านล่างบันทึกไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น: คะแนนแบบทดสอบที่ดีที่สุด และดาวที่ได้จากโหมด<b>ทายก่อนดู</b>ในแอนิเมชัน</p>
     </div>
+    <div class="mystats" id="myStats"></div>
     <div class="units" id="unitGrid"></div>
   </section>
 
@@ -1098,8 +1102,8 @@ print(d["name"], d["gpa"])</pre></div>
       <div class="lesson-h"><span class="lesson-no">QUIZ</span><h2>แบบทดสอบท้ายหน่วยที่ 2<span class="en">11 ข้อ · ตอบแล้วเห็นเฉลยทันที · เกณฑ์ผ่าน 70%</span></h2></div>
       <div id="quiz-u2"></div>
       <div class="next-unit">
-        <div><p class="eyebrow">หน่วยถัดไป</p><h3>หน่วยที่ 3 ลิงค์ลิสต์</h3><p class="small muted">กำลังจัดทำ · สัปดาห์ที่ 3</p></div>
-        <a class="btn" href="#units">ดูหน่วยการเรียนทั้งหมด</a>
+        <div><p class="eyebrow">หน่วยถัดไป</p><h3>หน่วยที่ 3 ลิงค์ลิสต์</h3><p class="small muted">สัปดาห์ที่ 3 · 5 หัวข้อ · 4 แอนิเมชัน · 1 เกม</p></div>
+        <a class="btn btn-primary" href="#unit-3">เริ่มเรียนหน่วยที่ 3</a>
       </div>
     </section>
 
@@ -1111,11 +1115,15 @@ print(d["name"], d["gpa"])</pre></div>
   </footer>
 </main>
 
+<!-- หน่วยที่ 3 เป็นต้นไป: เนื้อหาอยู่ในไฟล์ js/unitN.js และถูกใส่ลงใน <main> ด้วย DSA.mount() -->
+<main id="unit-3" class="view" data-title="หน่วยที่ 3 · ITRVC Algorithm Lab" hidden></main>
+
 <script src="js/core.js"></script>
 <script src="js/course-data.js"></script>
 <script src="js/home.js"></script>
 <script src="js/unit1.js"></script>
 <script src="js/unit2.js"></script>
+<script src="js/unit3.js"></script>
 <script>DSA.initCopy(); DSA.initRouter();</script>
 </body>
 </html>

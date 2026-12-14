@@ -20,21 +20,43 @@
   const descBody = document.getElementById('descBody');
   COURSE.description.forEach((d) => descBody.append(el('tr', {}, el('td', {}, d.phrase), el('td', {}, el('div', { class: 'tags' }, d.units.map(unitLink))))));
 
-  /* การ์ดหน่วยการเรียน */
+  /* การ์ดหน่วยการเรียน พร้อมความคืบหน้าของผู้เรียน (เก็บในเบราว์เซอร์) */
   const grid = document.getElementById('unitGrid');
-  COURSE.units.forEach((u) => {
-    const wk = u.weeks.length > 1 ? `สัปดาห์ ${u.weeks[0]}–${u.weeks[u.weeks.length - 1]}` : `สัปดาห์ ${u.weeks[0]}`;
-    grid.append(el('article', { class: 'ucard' + (u.ready ? ' is-ready' : '') },
-      el('div', { class: 'ucard-top' },
-        el('div', { class: 'ucard-no' }, String(u.no).padStart(2, '0')),
-        el('div', {}, el('h3', {}, u.title), el('div', { class: 'en' }, u.en))),
-      el('div', { class: 'ucard-meta' }, el('span', {}, wk), el('span', {}, `${u.theory + u.practice} ชม. (ท ${u.theory} / ป ${u.practice})`)),
-      el('details', { open: u.ready || null }, el('summary', {}, `${u.topics.length} หัวข้อ`),
-        el('ol', {}, u.topics.map((t) => el('li', {}, t)))),
-      el('div', { class: 'ucard-foot' },
-        el('div', { class: 'tags' }, u.comp.map((c) => el('span', { class: 'tag', title: COURSE.competencies[c - 1].text }, 'สมรรถนะ ' + c))),
-        u.ready ? el('a', { class: 'btn btn-primary btn-sm', href: '#unit-' + u.no }, 'เข้าเรียน') : el('span', { class: 'tag tag-wait' }, 'กำลังจัดทำ'))));
-  });
+  const stats = document.getElementById('myStats');
+  function renderCards() {
+    grid.replaceChildren();
+    let passed = 0, stars = 0, tried = 0;
+    COURSE.units.forEach((u) => {
+      const p = DSA.progress.summary('u' + u.no);
+      if (p.passed) passed++;
+      if (p.quiz) tried++;
+      stars += p.stars;
+      const wk = u.weeks.length > 1 ? `สัปดาห์ ${u.weeks[0]}–${u.weeks[u.weeks.length - 1]}` : `สัปดาห์ ${u.weeks[0]}`;
+      const prog = u.ready ? el('div', { class: 'prog' },
+        p.quiz ? el('span', { class: 'pchip' + (p.passed ? ' ok' : '') }, `แบบทดสอบ ${p.quiz.right}/${p.quiz.total}${p.passed ? ' ✓ ผ่าน' : ''}`) : el('span', { class: 'pchip' }, 'ยังไม่ได้ทำแบบทดสอบ'),
+        p.stars ? el('span', { class: 'pchip star' }, `★ ${p.stars}`) : null) : null;
+      grid.append(el('article', { class: 'ucard' + (u.ready ? ' is-ready' : '') },
+        el('div', { class: 'ucard-top' },
+          el('div', { class: 'ucard-no' }, String(u.no).padStart(2, '0')),
+          el('div', {}, el('h3', {}, u.title), el('div', { class: 'en' }, u.en))),
+        el('div', { class: 'ucard-meta' }, el('span', {}, wk), el('span', {}, `${u.theory + u.practice} ชม. (ท ${u.theory} / ป ${u.practice})`)),
+        prog,
+        el('details', { open: u.ready || null }, el('summary', {}, `${u.topics.length} หัวข้อ`),
+          el('ol', {}, u.topics.map((t) => el('li', {}, t)))),
+        el('div', { class: 'ucard-foot' },
+          el('div', { class: 'tags' }, u.comp.map((c) => el('span', { class: 'tag', title: COURSE.competencies[c - 1].text }, 'สมรรถนะ ' + c))),
+          u.ready ? el('a', { class: 'btn btn-primary btn-sm', href: '#unit-' + u.no }, 'เข้าเรียน') : el('span', { class: 'tag tag-wait' }, 'กำลังจัดทำ'))));
+    });
+    if (stats) {
+      stats.replaceChildren(
+        el('div', { class: 'mystat' }, el('small', {}, 'ผ่านแบบทดสอบแล้ว'), el('b', {}, passed, el('span', {}, ` / ${COURSE.units.length} หน่วย`))),
+        el('div', { class: 'mystat' }, el('small', {}, 'ทำแบบทดสอบแล้ว'), el('b', {}, tried, el('span', {}, ' หน่วย'))),
+        el('div', { class: 'mystat' }, el('small', {}, 'ดาวจากการทายก่อนดู'), el('b', {}, '★ ' + stars)),
+        el('button', { class: 'btn btn-sm', type: 'button', onclick: () => { if (confirm('ล้างความคืบหน้าทั้งหมดในเบราว์เซอร์นี้?')) DSA.progress.reset(); } }, 'ล้างความคืบหน้า'));
+    }
+  }
+  renderCards();
+  document.addEventListener('dsa:progress', renderCards);
 
   /* แผนการสอนรายสัปดาห์: กระจายหัวข้อของแต่ละหน่วยไปตามสัปดาห์ */
   const planBody = document.getElementById('planBody');

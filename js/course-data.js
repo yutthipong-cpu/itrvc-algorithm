@@ -66,7 +66,7 @@ const COURSE = {
       ],
     },
     {
-      no: 3, weeks: [3], theory: 1, practice: 4, comp: [1, 2],
+      no: 3, ready: true, weeks: [3], theory: 1, practice: 4, comp: [1, 2],
       title: 'ลิงค์ลิสต์', en: 'Linked Lists',
       topics: [
         'แนวคิดโหนดและตัวชี้ (Node & Pointer)',
