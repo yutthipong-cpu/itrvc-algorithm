@@ -459,3 +459,35 @@
 .an-form label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .9rem; }
 .an-form input, .an-form select { flex: 1; min-width: 10em; padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
 @media (max-width: 760px) { .ent { grid-template-columns: minmax(0, 1fr); } }
+
+/* =========================================================
+   หน่วยที่ 10 บูรณาการ
+   ========================================================= */
+.pick-q { display: grid; gap: 4px; font-size: 1.05rem; padding: 14px 16px; border-radius: 12px; background: var(--surface-2); border: 1.5px solid var(--line); }
+.qopt.mono { font-family: var(--f-mono); font-size: .88rem; }
+.projs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.proj h4 { font-size: 1rem; }
+.proj p { margin: 0; font-size: .88rem; color: var(--ink-2); }
+.flow-box { min-width: 0; }
+.flow { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
+.flow .fn rect, .flow .fn polygon { fill: var(--surface); stroke: var(--accent); stroke-width: 2; transition: fill .25s, stroke .25s; }
+.flow .fn-oval rect { fill: var(--surface-2); stroke: var(--ink-3); }
+.flow .fn-dec polygon { stroke: var(--cmp); }
+.flow .fn-io polygon { stroke: var(--ok); }
+.flow .fn text { font: 600 12.5px var(--f-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.flow .fn.on rect, .flow .fn.on polygon { fill: var(--hl); stroke: var(--hl); }
+.flow .fn.on text { fill: var(--on-hl); }
+.flow .fe polyline { fill: none; stroke: var(--ink-3); stroke-width: 1.8; transition: stroke .25s; }
+.flow .fl-ah { fill: var(--ink-3); }
+.flow .fe.on polyline { stroke: var(--hl); stroke-width: 3.5; }
+.flow .fe-lb { font: 700 11px var(--f-body); fill: var(--ink-2); text-anchor: middle; }
+.flow .fe.on .fe-lb { fill: var(--hl); }
+.bm-tab td.num { min-width: 7.5em; vertical-align: top; }
+.bm-tab td.num span { display: block; font-family: var(--f-mono); }
+.bm-tab td.num small { font: 700 .72rem var(--f-mono); color: var(--ink-3); }
+.bm-bar { display: block; height: 6px; margin: 4px 0 2px auto; border-radius: 3px; background: var(--accent); transition: width .3s; }
+.prog-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 16px; margin-bottom: 12px; border-radius: 12px; background: var(--surface-2); }
+.prog-sum b { font-size: 1.15rem; }
+.prog-sum span { font-size: .88rem; color: var(--ink-2); }
+.prog-sum.all { background: var(--ok-soft); }

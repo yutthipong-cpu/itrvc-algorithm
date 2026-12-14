@@ -144,7 +144,7 @@ const COURSE = {
       ],
     },
     {
-      no: 10, weeks: [10], theory: 1, practice: 4, comp: [3],
+      no: 10, ready: true, weeks: [10], theory: 1, practice: 4, comp: [3],
       title: 'บูรณาการการพัฒนาโปรแกรม', en: 'Integrated Programming Project',
       topics: [
         'วิเคราะห์ปัญหาและเลือกโครงสร้างข้อมูลที่เหมาะสม',
